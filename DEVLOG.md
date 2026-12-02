@@ -173,3 +173,4 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
 - `checkhealth.sh -f/--full`: wayland tools promote warn -> fail; without it a `-f` install missing all 7 binaries still exited 0.
 - `fresh-install.yml`: `mode: [tools, full]` matrix, MODE passed via bwrap `--setenv`; `g++` added to the harness apt list (waybar is C++); readme-docs gate stays on the tools leg; timeout 150 -> 240 for the extra builds.
 - Scope: proves the `-f` path builds and lands (PATH presence, fake-root sudo steps), not a running compositor; expect first-run findings on foot's subprojects and 26.04 package names.
+## 2026-12-02: bump workflows c5759814...7e8f84df (1 commit)
