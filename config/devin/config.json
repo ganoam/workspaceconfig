@@ -15,5 +15,5 @@
   },
   "permisions" : {
     "ask": ["edit", "write(**)"]
-    {
+  }
 }
