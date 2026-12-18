@@ -338,6 +338,26 @@ Preferences live in `prefs_user.config` in the same directory.
 | Key | Command |
 |---|---|
 | `<C-b>` | `toggle_statusbar` |
+| `<C-d>` | `screen_down` |
+| `<C-u>` | `screen_up` |
+| `q` | `close_overview` |
+| `<C-w>` / `o` / `O` | `noop` |
+| `<C-o>` | `prev_state` |
+| `<C-i>` | `next_state` |
+| `L` | `overview_link` |
+| `<C-L>` | `portal_to_link` |
+| `gv` | `overview_to_portal` |
+| `go` | `goto_overview` |
+| `gP` | `portal_to_overview` |
+| `<C-+>` | `zoom_in_overview` |
+| `<C-->` | `zoom_out_overview` |
+| `<C-v>` | `keyboard_select` |
+| `a` | `add_freetext_bookmark` |
+| `M` | `enter_visual_mark_mode` |
+| `<C-n>` | `[m]control_menu(down);[M]move_text_mark_down` |
+| `<C-p>` | `[m]control_menu(up);[M]move_text_mark_up` |
+| `W` | `move_text_mark_backward_word` |
+| `w` | `move_text_mark_forward_word` |
 <!-- keymaps:sioyek-user:end -->
 
 #### Default keybindings (upstream `deps/sioyek/pdf_viewer/keys.config`)
