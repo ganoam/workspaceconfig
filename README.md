@@ -446,6 +446,7 @@ Custom configuration in `config/fusesoc/fusesoc.conf`:
 | `MOD + Shift + 0` | Tag with all tags | custom |
 | `MOD + ,` / `MOD + .` | Focus monitor (left/right) | custom |
 | `MOD + Shift + <` / `MOD + Shift + >` | Tag to monitor (left/right) | custom |
+| `MOD + Shift + Ctrl + <` / `MOD + Shift + >` | Tag to monitor and retain focus on window(left/right) | custom |
 | `MOD + 1-9` | View tag | custom |
 | `MOD + Shift + 1-9` | Tag with tag | custom |
 | `MOD + Ctrl + 1-9` | Toggle view of tag | custom |
