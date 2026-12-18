@@ -10,6 +10,7 @@
 - qt6-declarative-dev
 - qt6-speech-dev
 - libharfbuzz-dev
+- libxcb-cursor0
 - zlib1g-dev
 - libglu1-mesa-dev
 - libxrandr-dev

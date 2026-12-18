@@ -47,7 +47,7 @@ Nothing installed system-wide, but build/runtime deps are still apt-installed wh
 | [gtkwave](https://github.com/gtkwave/gtkwave) | waveform viewer (VCD/FST etc.); v4 dev branch | default | `gtkwave-deps.yml`; GUI needs a display |
 | [inkscape](https://gitlab.com/inkscape/inkscape) | vector graphics editor | `config/inkscape/` | official AppImage (gitlab release); needs FUSE |
 | [qutebrowser](https://github.com/qutebrowser/qutebrowser) | keyboard-driven browser | `config/qutebrowser/config.py` (command-mode/tab keymaps) | `qutebrowser-deps.yml`; venv in `envs/qb` |
-| [sioyek](https://github.com/ahrm/sioyek) | keyboard-driven PDF viewer (mupdf, synctex) | `config/sioyek/` (`prefs_user`/`keys_user.config`) | `sioyek-deps.yml`; source build of `development` branch (qmake/Qt6 + vendored mupdf) |
+| [sioyek](https://github.com/ahrm/sioyek) | keyboard-driven PDF viewer (mupdf, synctex) | `config/sioyek/` (`prefs_user`/`keys_user.config`); runs via launcher `config/sioyek/sioyek.sh` (xcb; Qt6 EGL fails on wayland) | `sioyek-deps.yml`; source build of `development` branch (qmake/Qt6 + vendored mupdf) |
 
 ### Full Desktop Environment
 

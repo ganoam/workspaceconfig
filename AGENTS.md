@@ -21,6 +21,7 @@ Deltas on top of the shared rules:
   Document contracts (env vars, file formats) before their first use, not only where they are set.
 - Prefer single-file scripts when it aids readability (`update-docs.sh` keeps its lua/python helpers in heredocs; an earlier extraction into `util/` files was reverted for this reason).
 - Honest technical assessment over validation; the user wants pushback when an idea is wrong.
+- Workaround convention: tag `WORKAROUND: <entry-name>` at the hack, entry in `WORKAROUNDS.md` (rationale, trigger, revert condition).
 - Do not change GUI behavior without need (qutebrowser opening a real window in checkhealth is accepted).
 - Never edit git config; never commit secrets.
 - Root-level untracked files (`post.txt`, `DEPS/` reference checkouts, `learnings.md`, scratch tests) are intentional; do not delete or gitignore them.

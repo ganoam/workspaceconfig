@@ -236,7 +236,8 @@ ensure_tool "qutebrowser" "tool_check qutebrowser $QB_VENV" "qb_install" "tool_d
 # --- sioyek ---
 # The runnable artifact is deps/sioyek/build/sioyek: upstream's build_linux.sh
 # puts prefs.config/keys.config/shaders/ next to the binary, which it reads at
-# runtime via applicationDirPath.
+# runtime via applicationDirPath. The shim points at the committed launcher
+# config/sioyek/sioyek.sh (xcb workaround, WORKAROUNDS.md), not the binary.
 SIOYEK_BIN="$ROOT/deps/sioyek/build/sioyek"
 sioyek_install() {
     local rc
@@ -246,7 +247,7 @@ sioyek_install() {
     popd > /dev/null
     return $rc
 }
-ensure_tool "sioyek" "tool_check $SIOYEK_BIN" "sioyek_install" "tool_describe sioyek" "sioyek:deps/sioyek/build/sioyek"
+ensure_tool "sioyek" "tool_check $SIOYEK_BIN" "sioyek_install" "tool_describe sioyek" "sioyek:config/sioyek/sioyek.sh"
 
 # --- waybar ---
 if [ "$INSTALL_MODE" == "full" ]; then
