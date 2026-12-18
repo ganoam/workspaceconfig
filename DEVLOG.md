@@ -187,3 +187,4 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
 - `config/sioyek/`: `prefs_user.config` (nvr synctex inverse search, window per file, dark mode at startup) + `keys_user.config` (`<C-b>` statusbar toggle); the dev build reads `$XDG_CONFIG_HOME/sioyek/` via `QStandardPaths::AppConfigLocation`. Whitelisted in `.gitignore`; runtime DBs land ignored under `config/share/sioyek/`.
 - `update-docs.sh` stage 4 parses both sioyek key files into `@@sioyek` (upstream `keys.config`) and `@@sioyek-user` tables in the new README section; missing sources warn in write mode and fail `--check`, same contract as the nvim stage.
 - Owner steps pending: `git submodule add -b development https://github.com/ahrm/sioyek.git deps/sioyek`, then `./bootstrap.sh` (Qt6/mupdf build) and `./update-docs.sh` to fill the README tables.
+## 2026-12-18: bump dwl 5d45830d...fd0b8e5f (1 commit)
