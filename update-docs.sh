@@ -14,10 +14,11 @@
 # == Method ==
 #
 # Pipeline: nvim baseline dump -> nvim config dump -> tmux parse ->
-# splice. Each generator emits blocks headed "@@NAME"; the splicer at
-# the bottom replaces the matching fenced region. Groups with no fence
-# are reported on stderr; fences with no generated group are left
-# untouched, so hand-written prose inside fences survives.
+# sioyek parse -> splice. Each generator emits blocks headed "@@NAME";
+# the splicer at the bottom replaces the matching fenced region.
+# Groups with no fence are reported on stderr; fences with no
+# generated group are left untouched, so hand-written prose inside
+# fences survives.
 #
 # == Caveats ==
 #
@@ -379,7 +380,51 @@ awk '
 } > "$WORK/tmux.txt"
 
 # ------------------------------------------------------------------
-# Stage 4 - splice generated blocks into fenced README regions
+# Stage 4 - sioyek binds
+# ------------------------------------------------------------------
+
+# Parse both key files directly: upstream defaults in the deps
+# checkout, our layer in config/sioyek. One row per command; a
+# command's multiple binds join with ' / '. A user bind on an
+# already-bound key overrides the default, so the two tables combine
+# into the effective map. Missing sources degrade like the nvim
+# stage: warning in write mode, hard error under --check (an absent
+# source leaves the fenced tables unverifiable).
+
+SIOYEK_DEFAULTS="$ROOT/deps/sioyek/pdf_viewer/keys.config"
+SIOYEK_USER="$CONFIGROOT/sioyek/keys_user.config"
+
+sioyek_keys() { # $1: keys file, $2: @@group, $3: output file
+    {
+        echo "@@$2"
+        echo "| Key | Command |"
+        echo "|---|---|"
+        awk '
+            /^[[:space:]]*#/ || NF < 2 { next }
+            {
+                cmd = $1; key = $2
+                if (cmd in keys) keys[cmd] = keys[cmd] " / `" key "`"
+                else { order[++n] = cmd; keys[cmd] = "`" key "`" }
+            }
+            END { for (i = 1; i <= n; i++)
+                printf "| %s | `%s` |\n", keys[order[i]], order[i] }
+        ' "$1"
+    } > "$3"
+}
+
+if [ -f "$SIOYEK_DEFAULTS" ] && [ -f "$SIOYEK_USER" ]; then
+    sioyek_keys "$SIOYEK_DEFAULTS" sioyek "$WORK/sioyek.txt"
+    sioyek_keys "$SIOYEK_USER" sioyek-user "$WORK/sioyek-user.txt"
+elif [ "$CHECK" = 1 ]; then
+    echo "ERROR: sioyek sources missing (deps/sioyek checkout or" \
+        "config/sioyek), cannot verify sioyek keymap tables" >&2
+    exit 2
+else
+    echo "WARNING: sioyek sources missing, skipping sioyek keymaps" >&2
+fi
+
+# ------------------------------------------------------------------
+# Stage 5 - splice generated blocks into fenced README regions
 # ------------------------------------------------------------------
 
 # --check splices into a scratch copy so the worktree stays clean;
@@ -391,7 +436,8 @@ else
     TARGET="$README"
 fi
 
-python3 - "$TARGET" "$WORK/nvim.txt" "$WORK/tmux.txt" <<'python'
+python3 - "$TARGET" "$WORK/nvim.txt" "$WORK/tmux.txt" "$WORK/sioyek.txt" \
+    "$WORK/sioyek-user.txt" <<'python'
 import re, sys
 
 readme_path, *files = sys.argv[1:]

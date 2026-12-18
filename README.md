@@ -47,6 +47,7 @@ Nothing installed system-wide, but build/runtime deps are still apt-installed wh
 | [gtkwave](https://github.com/gtkwave/gtkwave) | waveform viewer (VCD/FST etc.); v4 dev branch | default | `gtkwave-deps.yml`; GUI needs a display |
 | [inkscape](https://gitlab.com/inkscape/inkscape) | vector graphics editor | `config/inkscape/` | official AppImage (gitlab release); needs FUSE |
 | [qutebrowser](https://github.com/qutebrowser/qutebrowser) | keyboard-driven browser | `config/qutebrowser/config.py` (command-mode/tab keymaps) | `qutebrowser-deps.yml`; venv in `envs/qb` |
+| [sioyek](https://github.com/ahrm/sioyek) | keyboard-driven PDF viewer (mupdf, synctex) | `config/sioyek/` (`prefs_user`/`keys_user.config`) | `sioyek-deps.yml`; source build of `development` branch (qmake/Qt6 + vendored mupdf) |
 
 ### Full Desktop Environment
 
@@ -325,6 +326,95 @@ Custom configuration in `config/waybar/`:
 | `<Ctrl-n>` / `<Ctrl-p>` | command | Completion item next / prev | custom |
 
 All other qutebrowser bindings are upstream defaults (e.g. `o` open, `d` close tab, `gg`/`G` scroll, `f` hint-follow, `yy` yank URL, `i` insert mode, `:` command mode).
+
+### sioyek (`config/sioyek/`)
+
+User binds live in `config/sioyek/keys_user.config`; a bind on a key already bound upstream overrides the default.
+Preferences live in `prefs_user.config` in the same directory.
+
+#### User keybindings
+
+<!-- keymaps:sioyek-user:begin -->
+| Key | Command |
+|---|---|
+| `<C-b>` | `toggle_statusbar` |
+<!-- keymaps:sioyek-user:end -->
+
+#### Default keybindings (upstream `deps/sioyek/pdf_viewer/keys.config`)
+
+<!-- keymaps:sioyek:begin -->
+| Key | Command |
+|---|---|
+| `gg` / `<C-<home>>` | `goto_beginning` |
+| `<end>` / `G` | `goto_end` |
+| `<home>` | `goto_page_with_page_number` |
+| `^` | `goto_left_smart` |
+| `$` | `goto_right_smart` |
+| `zz` | `goto_top_of_page;goto_right_smart` |
+| `<right>` | `move_left` |
+| `<left>` | `move_right` |
+| `<C-<pagedown>>` | `next_page` |
+| `<C-<pageup>>` | `previous_page` |
+| `<space>` / `<pagedown>` | `screen_down` |
+| `<S-<space>>` / `<pageup>` | `screen_up` |
+| `gc` | `next_chapter` |
+| `gC` | `prev_chapter` |
+| `<backspace>` / `<C-<left>>` | `prev_state` |
+| `<C-t>` | `new_window` |
+| `<C-w>` | `close_window` |
+| `<S-<backspace>>` / `<C-<right>>` | `next_state` |
+| `t` | `goto_toc` |
+| `+` | `zoom_in` |
+| `=` / `<f9>` | `fit_to_page_width` |
+| `-` | `zoom_out` |
+| `r` | `rotate_clockwise` |
+| `R` | `rotate_counterclockwise` |
+| `<f10>` | `fit_to_page_width_smart` |
+| `o` | `open_document` |
+| `<C-o>` | `open_document_embedded` |
+| `<C-O>` | `open_document_embedded_from_current_path` |
+| `O` | `open_prev_doc` |
+| `k` / `<up>` | `move_visual_mark_up` |
+| `j` / `<down>` | `move_visual_mark_down` |
+| `<C-f>` / `/` | `search` |
+| `c<C-f>` / `c/` | `chapter_search` |
+| `n` | `next_item` |
+| `N` | `previous_item` |
+| `b` | `add_bookmark` |
+| `db` | `delete_bookmark` |
+| `gb` | `goto_bookmark` |
+| `gB` | `goto_bookmark_g` |
+| `h` | `add_highlight` |
+| `gh` | `goto_highlight` |
+| `gH` | `goto_highlight_g` |
+| `dh` | `delete_highlight` |
+| `gnh` | `goto_next_highlight` |
+| `gNh` | `goto_prev_highlight` |
+| `m` | `set_mark` |
+| ``` | `goto_mark` |
+| `p` | `portal` |
+| `dp` | `delete_portal` |
+| `gp` / `<tab>` | `goto_portal` |
+| `P` / `<S-<tab>>` | `edit_portal` |
+| `<f12>` | `toggle_window_configuration` |
+| `<C-c>` | `copy` |
+| `<f11>` | `toggle_fullscreen` |
+| `<f1>` | `toggle_highlight` |
+| `:` | `command` |
+| `s` | `external_search` |
+| `<f8>` | `toggle_dark_mode` |
+| `<f4>` | `toggle_synctex` |
+| `<f6>` | `toggle_mouse_drag_mode` |
+| `<f7>` | `toggle_visual_scroll` |
+| `l` | `overview_definition` |
+| `<C-]>` | `goto_definition` |
+| `]` | `portal_to_definition` |
+| `<f5>` | `toggle_presentation_mode` |
+| `q` | `quit` |
+| `f` | `open_link` |
+| `v` | `keyboard_select` |
+| `F` | `keyboard_smart_jump` |
+<!-- keymaps:sioyek:end -->
 
 ### fusesoc (`config/fusesoc/fusesoc.conf`)
 

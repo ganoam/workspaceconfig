@@ -167,6 +167,7 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
   Shell alias rather than git config (repo rule: never edit git config); lives in interactive shells that source `sourceme.sh`.
 - `README.md` Aliases table gained the `lg` row.
 - `generate-skills` `allowed-tools` change (`deps/workflows` `4fc8828`) swept across repos: all existing generated skills already on the new template; missing `.devin/skills/` wrappers created for `hw-commons`' two local recipes; hw-commons' stale in-clone `skills/` resolves via its pending gitlink bump.
+- snippet: `config/devin/config.json` session config set to ask for approval on edit and write.
 
 ## 2026-11-26: fresh-install CI gains a `-f` leg
 
@@ -174,3 +175,15 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
 - `fresh-install.yml`: `mode: [tools, full]` matrix, MODE passed via bwrap `--setenv`; `g++` added to the harness apt list (waybar is C++); readme-docs gate stays on the tools leg; timeout 150 -> 240 for the extra builds.
 - Scope: proves the `-f` path builds and lands (PATH presence, fake-root sudo steps), not a running compositor; expect first-run findings on foot's subprojects and 26.04 package names.
 ## 2026-12-02: bump workflows c5759814...7e8f84df (1 commit)
+
+## 2026-12-08: devin config json fix
+
+- `config/devin/config.json`: the `permisions` object was closed with a stray `{` instead of `}`; fixed and published to `main` (`488c56b`).
+
+## 2026-12-18: sioyek PDF viewer, tracking upstream `development`
+
+- `deps/sioyek` submodule added on upstream `development` (latest tagged release v2.0.0 is 2022; apt's 2.0.0+dfsg rejected for the same reason). `bootstrap.sh` runs upstream `build_linux.sh` unchanged (vendored mupdf with system harfbuzz, then qmake/Qt6); `envs/bin/sioyek` shims `deps/sioyek/build/sioyek`, which reads prefs/keys/shaders via applicationDirPath, so the build dir must stay next to the binary.
+- `sioyek-deps.yml`: Qt6 module devs (base/svg/declarative/speech + qmake6) and the mupdf build deps; `checkhealth.sh` PATH list gained `sioyek`.
+- `config/sioyek/`: `prefs_user.config` (nvr synctex inverse search, window per file, dark mode at startup) + `keys_user.config` (`<C-b>` statusbar toggle); the dev build reads `$XDG_CONFIG_HOME/sioyek/` via `QStandardPaths::AppConfigLocation`. Whitelisted in `.gitignore`; runtime DBs land ignored under `config/share/sioyek/`.
+- `update-docs.sh` stage 4 parses both sioyek key files into `@@sioyek` (upstream `keys.config`) and `@@sioyek-user` tables in the new README section; missing sources warn in write mode and fail `--check`, same contract as the nvim stage.
+- Owner steps pending: `git submodule add -b development https://github.com/ahrm/sioyek.git deps/sioyek`, then `./bootstrap.sh` (Qt6/mupdf build) and `./update-docs.sh` to fill the README tables.

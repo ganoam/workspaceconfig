@@ -18,6 +18,7 @@ config/*
 !config/fusesoc/
 !config/nvim/
 !config/qutebrowser/
+!config/sioyek/
 !config/tmux/
 !config/tmux-powerline/
 !config/devin/

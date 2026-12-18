@@ -33,7 +33,7 @@ while read -r status path _; do
 done < <(git submodule status 2>/dev/null)
 
 echo "== binaries on PATH =="
-for b in nvim rg tmux nvr fusesoc verilator_bin gtkwave inkscape qutebrowser; do
+for b in nvim rg tmux nvr fusesoc verilator_bin gtkwave inkscape qutebrowser sioyek; do
     command -v "$b" >/dev/null && ok "$b -> $(command -v $b)" || fail "$b not on PATH"
 done
 

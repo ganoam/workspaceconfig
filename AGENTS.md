@@ -67,7 +67,7 @@ Shared how-tos/gotchas live in `deps/workflows/tricks/` (they no longer live in 
 
 ## README generated tables
 
-`update-docs.sh` fills `<!-- keymaps:NAME:begin/end -->` fences from `@@NAME` blocks (nvim dump, tmux parse, python splice).
+`update-docs.sh` fills `<!-- keymaps:NAME:begin/end -->` fences from `@@NAME` blocks (nvim dump, tmux parse, sioyek keys parse, python splice).
 Rules:
 
 - Never hand-edit inside fences.
@@ -98,7 +98,6 @@ Rules:
 
 ## Current state and next steps
 
-- Public/private split is active: `.gitprivate` committed (`14fa873`; declares `.gitprivate`, `notes/`, `BACKLOG.md`), hooks enabled via `core.hooksPath` -> `deps/scripts/git-hooks`, `private` remote configured.
-  First `publish.sh` replay done: `main` is published through `58dfecf`; `private` is one commit ahead of `mirror/private`.
+- Public/private split is active: `.gitprivate` committed, hooks enabled via `core.hooksPath` -> `deps/scripts/git-hooks`, `private` remote configured.
 - `ROADMAP.md` added: flat checklist of open work; public (not in `.gitprivate`), still untracked.
 - The installed Devin plugin is a `--local` link to this checkout of `deps/workflows`, so the pinned docs and injected skills stay in sync.

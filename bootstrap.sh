@@ -233,6 +233,21 @@ qb_install() {
 }
 ensure_tool "qutebrowser" "tool_check qutebrowser $QB_VENV" "qb_install" "tool_describe qutebrowser $QB_VENV" "qutebrowser:envs/qb/bin/qutebrowser" "-C" "$CONFIGROOT/qutebrowser/config.py"
 
+# --- sioyek ---
+# The runnable artifact is deps/sioyek/build/sioyek: upstream's build_linux.sh
+# puts prefs.config/keys.config/shaders/ next to the binary, which it reads at
+# runtime via applicationDirPath.
+SIOYEK_BIN="$ROOT/deps/sioyek/build/sioyek"
+sioyek_install() {
+    local rc
+    pushd "$ROOT/deps/sioyek" > /dev/null || return 1
+    bash ./build_linux.sh
+    rc=$?
+    popd > /dev/null
+    return $rc
+}
+ensure_tool "sioyek" "tool_check $SIOYEK_BIN" "sioyek_install" "tool_describe sioyek" "sioyek:deps/sioyek/build/sioyek"
+
 # --- waybar ---
 if [ "$INSTALL_MODE" == "full" ]; then
     WB_BIN="$ROOT/deps/waybar/build/waybar"
