@@ -191,3 +191,4 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
   `WORKAROUNDS.md` created for the convention; `sioyek-xcb-shim` is its first entry: `config/sioyek/sioyek.sh` defaults `DISPLAY` to `:0` (dwl sets it only for children spawned after xwayland-ready) and execs the binary with `-platform xcb`; `envs/bin/sioyek` shims the launcher.
 ## 2026-12-18: bump dwl 5d45830d...fd0b8e5f (1 commit)
 ## 2026-12-18: bump workflows 7e8f84df...0faf5bd2 (3 commits)
+## 2026-12-18: bump dwl fd0b8e5f...6b43b7db (1 commit)
