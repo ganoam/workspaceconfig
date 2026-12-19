@@ -351,9 +351,13 @@ Preferences live in `prefs_user.config` in the same directory.
 | `gP` | `portal_to_overview` |
 | `<C-+>` | `zoom_in_overview` |
 | `<C-->` | `zoom_out_overview` |
+| `rp` | `reverse_portal_dst` |
+| `rP` | `reverse_portal_src` |
 | `<C-v>` | `keyboard_select` |
 | `a` | `add_freetext_bookmark` |
 | `M` | `enter_visual_mark_mode` |
+| `V` | `select_ruler_text` |
+| `o` | `toggle_text_mark` |
 | `<C-n>` | `[m]control_menu(down);[M]move_text_mark_down` |
 | `<C-p>` | `[m]control_menu(up);[M]move_text_mark_up` |
 | `W` | `move_text_mark_backward_word` |
