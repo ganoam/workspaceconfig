@@ -192,3 +192,4 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
 ## 2026-12-18: bump dwl 5d45830d...fd0b8e5f (1 commit)
 ## 2026-12-18: bump workflows 7e8f84df...0faf5bd2 (3 commits)
 ## 2026-12-18: bump dwl fd0b8e5f...6b43b7db (1 commit)
+## 2026-12-19: bump scripts 0297b399...da1c405e (2 commits)
