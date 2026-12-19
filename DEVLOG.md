@@ -197,3 +197,4 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
 ## 2026-12-19: session-wide DISPLAY for X clients
 
 - `sourceme` exports `DISPLAY="${DISPLAY:-:0}"` and `dwl-startup.sh` pushes it into the dbus/systemd activation env (deps/scripts bump pending): X clients launched from any layer reach XWayland. Generalizes the `sioyek-xcb-shim` pattern; BACKLOG's nautilus/X-handler item closed, `image/*` -> `mpv` mime repoint kept as belt and braces.
+## 2026-12-19: bump scripts da1c405e...b2db0a55 (1 commit)
