@@ -19,6 +19,10 @@ export TMUX_HOME=$CONFIGROOT/tmux
 export XDG_CONFIG_HOME=$CONFIGROOT
 export XDG_DATA_HOME=$CONFIGROOT/share
 
+# X clients spawned from a sourced shell (dwl only sets DISPLAY for its own
+# children; the dbus/systemd layer gets it from dwl-startup.sh instead)
+export DISPLAY="${DISPLAY:-:0}"
+
 # Add tool paths to PATH
 add_to_path $CARGOPATH/bin
 add_to_path $GOPATH/bin
