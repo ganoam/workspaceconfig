@@ -22,16 +22,11 @@ return {
     end,
   },
 
-  -- git tools:show change symbols
-  {
-    'airblade/vim-gitgutter',
-  },
-
-  -- git hunk staging engine; signs stay with gitgutter
+  -- git hunk engine: signs, staging, hunk maps (replaces vim-gitgutter)
   {
     'lewis6991/gitsigns.nvim',
     event = 'BufReadPre',
-    opts = { signcolumn = false },
+    opts = { signcolumn = true },
     keys = {
       { '<leader>hl',
         function()
@@ -40,6 +35,13 @@ return {
         end,
         mode = 'x',
         desc = "Stage selected lines" },
+      { '<leader>hp', function() require('gitsigns').preview_hunk() end, desc = "Preview hunk" },
+      { '<leader>hs', function() require('gitsigns').stage_hunk() end, desc = "Stage hunk" },
+      { '<leader>hu', function() require('gitsigns').reset_hunk() end, desc = "Reset hunk" },
+      { ']c', function() require('gitsigns').nav_hunk('next') end, desc = "Next hunk" },
+      { '[c', function() require('gitsigns').nav_hunk('prev') end, desc = "Previous hunk" },
+      { 'ic', function() require('gitsigns').select_hunk() end, mode = { 'o', 'x' }, desc = "Inner hunk" },
+      { 'ac', function() require('gitsigns').select_hunk() end, mode = { 'o', 'x' }, desc = "A hunk" },
     },
   },
 
