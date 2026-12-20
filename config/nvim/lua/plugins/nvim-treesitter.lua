@@ -9,6 +9,7 @@ return{
       }
       require('nvim-treesitter').install {
         "bash",
+        "cpp",
         "html",
         "javascript",
         "json",
@@ -23,6 +24,7 @@ return{
         "vim",
         "yaml",
         "systemverilog",
+        "verilog",
       }
 
       ---------------------------------------------------------------

@@ -203,4 +203,9 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
 - `GitGutterPreviewHunk` crashed intermittently on `invalid window id` (stale cached `s:winid` reused without a validity check; two more `winbufnr` sites with the same bug). airblade/vim-gitgutter is dormant; migrated instead of patching upstream.
 - gitsigns spec now owns the signcolumn plus gitgutter's map family: `<leader>hp` preview, `hs` stage, `hu` unstage, `hr` revert (`reset_hunk`), `]c`/`[c` nav, `ic`/`ac` text objects (ac = inner only, gitsigns has no context-including object). Visual `hs`/`hu`/`hr` act on selected lines. `hs`/`hu` are directional via a `get_hunks()` guard, since `stage_hunk()` itself toggles. All stage/unstage/reset maps run inside `refresh()`: gitsigns' hunk caches only update on attach/save and its own stage calls, so changes (un)staged outside the session need a manual pull of index state. `<leader>hl` visual stage unchanged. fugitive and the Snacks `<leader>gp` gh_pr map untouched.
 - The 3-line stale-winid patch in the lazy checkout is moot; the plugin dir disappears on next `:Lazy clean`.
+
+## 2026-12-20: nvim: plugins.lua -> per-plugin spec files
+
+- `lua/plugins/plugins.lua` emptied to a stub (`return {}`): every spec now lives in its own `plugins/<name>.lua` (fugitive, ripgrep, vinegar, surround, nerdy, markdown-preview, gitsigns). Two duplicate specs merged into their files: vim-mundo gains `lazy = false`, nvim-treesitter's stale `opts.ensure_installed` spec dropped in favor of the existing `install{}` list, which gains `cpp`/`verilog` (the old `"c++"` was never a valid parser name).
+- README fence names track the group attribution: function-callback maps group by spec-file stem (`gitsigns`, `vim-fugitive`), string-rhs keys by plugin.name (`nerdy.nvim`). `plugins.lua` left for manual `rm` (repo rules reserve deletion for the owner).
 ## 2026-12-19: bump scripts da1c405e...b2db0a55 (1 commit)

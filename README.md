@@ -714,7 +714,7 @@ Plus the Neovim builtin `<C-\><C-n>`: exit terminal mode (not plugin).
 
 Inside the Mundo window (buffer-local plugin defaults): `<cr>` `o` `d` `p` `j`/`k` `q`: revert/diff/preview/navigate/quit.
 
-### nvim-surround (`plugins.lua`)
+### nvim-surround (`plugins/nvim-surround.lua`)
 
 <!-- keymaps:nvim-surround:begin -->
 | Key | Mode | Action |
@@ -755,7 +755,7 @@ Signs, staging, and the former vim-gitgutter map family (`signcolumn` on).
 | `ic` | x | Inner hunk |
 <!-- keymaps:gitsigns:end -->
 
-### vim-vinegar (`plugins.lua`)
+### vim-vinegar (`plugins/vim-vinegar.lua`)
 
 In netrw buffers (buffer-local plugin defaults): `-` up a dir, `~` home, `.` prepend filename to cmdline, `gh` toggle hidden, `y.` yank path.
 
@@ -765,7 +765,7 @@ In netrw buffers (buffer-local plugin defaults): `-` up a dir, `~` home, `.` pre
 | `-` | n | Open netrw at file's dir / go up |
 <!-- keymaps:vim-vinegar:end -->
 
-### vim-fugitive (`plugins.lua`)
+### vim-fugitive (`plugins/vim-fugitive.lua`)
 
 In `:G` buffers (buffer-local plugin defaults): `s` `u` `=` `dd` `dv` `dh` `cc` `q`: stage / unstage / inline diff / diff splits / commit / close.
 
@@ -775,7 +775,7 @@ In `:G` buffers (buffer-local plugin defaults): `s` `u` `=` `dd` `dv` `dh` `cc` 
 | `y<C-G>` | n | Yank object path |
 <!-- keymaps:vim-fugitive:end -->
 
-### nerdy.nvim (`plugins.lua`)
+### nerdy.nvim (`plugins/nerdy.lua`)
 
 <!-- keymaps:nerdy.nvim:begin -->
 | Key | Mode | Action |
