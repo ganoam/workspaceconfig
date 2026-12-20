@@ -55,5 +55,5 @@
 	url = git@github.com:ganoam/workflows
 [submodule "deps/sioyek"]
 	path = deps/sioyek
-	url = https://github.com/ahrm/sioyek.git
-	branch = development
+	url = git@github.com:ganoam/sioyek
+	branch = ganoam/development
