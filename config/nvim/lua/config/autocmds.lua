@@ -20,6 +20,63 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 })
 
 -----------------------------------------------------------------------
+-- compile_commands.json via bear for Makefile-only C/C++ projects     --
+-----------------------------------------------------------------------
+-- clangd resolves cross-file definitions properly only with a compile
+-- database. When a C/C++ file opens inside a git repo that has a
+-- Makefile but no compile_commands.json, trace one full `make` with
+-- bear in the background and restart clangd when it lands.
+-- Once-per-repo: the JSON's existence is the skip condition.
+local bear_done = {}
+local bear_notified = {} -- one notification per root per session, either way
+local bear_missing = false
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "c", "cpp", "objc", "objcpp" },
+  callback = function(ev)
+    if vim.fn.executable("bear") == 0 then
+      if not bear_missing then
+        bear_missing = true
+        vim.notify("bear: not installed, no compile_commands.json autogen", vim.log.levels.WARN)
+      end
+      return
+    end
+    local root = vim.fs.root(ev.buf, ".git") or vim.fn.getcwd()
+    if bear_done[root] then return end
+    local function notify_once(msg, lvl)
+      if not bear_notified[root] then
+        bear_notified[root] = true
+        vim.notify("bear: " .. msg, lvl)
+      end
+    end
+    if not vim.uv.fs_stat(root .. "/Makefile") then
+      return notify_once("no Makefile at " .. root .. ", skipping")
+    end
+    if vim.uv.fs_stat(root .. "/compile_commands.json") then
+      return notify_once("compile_commands.json already present, skipping")
+    end
+    bear_done[root] = true
+    notify_once("tracing `make -B` in " .. root)
+    vim.fn.jobstart({ "bear", "--", "make", "-B", "-j" .. (vim.uv.available_parallelism() or 4) }, {
+      cwd = root,
+      on_exit = function(_, code)
+        vim.schedule(function()
+          if code == 0 then
+            vim.notify("bear: compile_commands.json generated in " .. root)
+            pcall(vim.cmd, "LspRestart clangd")
+          else
+            -- a failed build can leave a partial JSON: drop it so the
+            -- existence check doesn't permanently skip a broken DB
+            os.remove(root .. "/compile_commands.json")
+            bear_done[root] = nil -- allow retry on the next C/C++ buffer
+            vim.notify("bear: make failed (exit " .. code .. ") in " .. root, vim.log.levels.WARN)
+          end
+        end)
+      end,
+    })
+  end,
+})
+
+-----------------------------------------------------------------------
 -- Treesitter: highlight every filetype that has an installed parser  --
 -----------------------------------------------------------------------
 -- pcall() makes this a silent no-op when no parser exists, so one rule

@@ -249,6 +249,11 @@ sioyek_install() {
 }
 ensure_tool "sioyek" "tool_check $SIOYEK_BIN" "sioyek_install" "tool_describe sioyek" "sioyek:config/sioyek/sioyek.sh"
 
+# --- bear ---
+# intercepts compiler invocations to emit compile_commands.json for
+# Makefile projects; consumed by clangd (mason) via the nvim autocmd
+ensure_tool "bear" "tool_check bear" "sudo apt install -y bear" "tool_describe bear"
+
 # --- waybar ---
 if [ "$INSTALL_MODE" == "full" ]; then
     WB_BIN="$ROOT/deps/waybar/build/waybar"

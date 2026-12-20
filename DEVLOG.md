@@ -208,4 +208,11 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
 
 - `lua/plugins/plugins.lua` emptied to a stub (`return {}`): every spec now lives in its own `plugins/<name>.lua` (fugitive, ripgrep, vinegar, surround, nerdy, markdown-preview, gitsigns). Two duplicate specs merged into their files: vim-mundo gains `lazy = false`, nvim-treesitter's stale `opts.ensure_installed` spec dropped in favor of the existing `install{}` list, which gains `cpp`/`verilog` (the old `"c++"` was never a valid parser name).
 - README fence names track the group attribution: function-callback maps group by spec-file stem (`gitsigns`, `vim-fugitive`), string-rhs keys by plugin.name (`nerdy.nvim`). `plugins.lua` left for manual `rm` (repo rules reserve deletion for the owner).
+
+## 2026-12-20: nvim: clangd + bear for C/C++ go-to-definition
+
+- `C-]` on dwl.c fell back to ctags (E433): no clangd in mason `ensure_installed`, no LSP -> no `tagfunc`. Added `clangd`; `gd`/`gr`/`K`/`C-]` now resolve via LSP on C/C++ buffers.
+- `config/autocmds.lua`: FileType autocmd runs `bear -- make -B` async when a C/C++ buffer sits in a git repo with a Makefile but no `compile_commands.json`, then `LspRestart clangd`. Once per repo (JSON existence is the skip), `-B` forces a rebuild so bear captures every compile.
+- `bear` bootstrapped: `bear-deps.yml` + `ensure_tool` in bootstrap.sh (standalone section), `checkhealth.sh` PATH check, README tool table row.
+- Follow-ups after first live run: a partial JSON self-persisted when `make` died on a root-owned `deps/dwl` generated file (clangd inferred wrong flags everywhere); on_exit now deletes it and warns. Every autocmd path notifies once per root per session (traced/skipped/not-installed). `snyk_ls` excluded from mason `automatic_enable` (auth nag on file open); `verilog` dropped from the treesitter install list (unsupported name, `systemverilog` covers it).
 ## 2026-12-19: bump scripts da1c405e...b2db0a55 (1 commit)

@@ -48,6 +48,7 @@ Nothing installed system-wide, but build/runtime deps are still apt-installed wh
 | [inkscape](https://gitlab.com/inkscape/inkscape) | vector graphics editor | `config/inkscape/` | official AppImage (gitlab release); needs FUSE |
 | [qutebrowser](https://github.com/qutebrowser/qutebrowser) | keyboard-driven browser | `config/qutebrowser/config.py` (command-mode/tab keymaps) | `qutebrowser-deps.yml`; venv in `envs/qb` |
 | [sioyek](https://github.com/ahrm/sioyek) | keyboard-driven PDF viewer (mupdf, synctex) | `config/sioyek/` (`prefs_user`/`keys_user.config`); runs via launcher `config/sioyek/sioyek.sh` (xcb; Qt6 EGL fails on wayland) | `sioyek-deps.yml`; source build of `development` branch (qmake/Qt6 + vendored mupdf) |
+| [bear](https://github.com/rizsotto/Bear) | emits `compile_commands.json` by tracing Makefile builds | n/a | `bear-deps.yml` (apt); consumed by clangd via nvim autocmd |
 
 ### Full Desktop Environment
 
