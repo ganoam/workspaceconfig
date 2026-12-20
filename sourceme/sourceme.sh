@@ -19,9 +19,13 @@ export TMUX_HOME=$CONFIGROOT/tmux
 export XDG_CONFIG_HOME=$CONFIGROOT
 export XDG_DATA_HOME=$CONFIGROOT/share
 
-# X clients spawned from a sourced shell (dwl only sets DISPLAY for its own
-# children; the dbus/systemd layer gets it from dwl-startup.sh instead)
-export DISPLAY="${DISPLAY:-:0}"
+# Gated on WAYLAND_DISPLAY: this file is also sourced
+# by dwl.desktop's Exec before dwl starts, and a DISPLAY in the compositor's
+# own env makes wlroots pick the nested X11 backend ("Failed to open xcb
+# connection") instead of the DRM/KMS session backend.
+if [ -n "$WAYLAND_DISPLAY" ]; then
+  export DISPLAY="${DISPLAY:-:0}"
+fi
 
 # Add tool paths to PATH
 add_to_path $CARGOPATH/bin
