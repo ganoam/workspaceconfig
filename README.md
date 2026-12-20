@@ -163,7 +163,7 @@ It's a keyboard-driven tiling compositor; `MOD` is the Super/Windows key.
 - Volume, mic mute and brightness should work via the usual media keys
 - `MOD + Shift + q`: quit dwl, back to the login screen (memorize this one)
 
-The full keybinding table is under [dwl](#dwl-depsdwlconfigdefh) further down.
+The full keybinding table is under [dwl](#dwl-depsdwlconfigh) further down.
 Deleting the `workspaceconfig` directory removes everything the bootstrap added inside it.
 Left behind on the system: the installed apt packages and, in full mode, `/usr/local/share/wayland-sessions/dwl.desktop` and `/usr/local/bin/wlock`; remove those manually.
 
@@ -450,7 +450,7 @@ Custom configuration in `config/fusesoc/fusesoc.conf`:
 - Library location: `~/code/`
 - Auto-sync: disabled
 
-### dwl (`deps/dwl/config.def.h`)
+### dwl (`deps/dwl/config.h`)
 
 | Binding | Action | Source |
 |---|---|---|
