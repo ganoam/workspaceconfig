@@ -734,23 +734,26 @@ Inside the Mundo window (buffer-local plugin defaults): `<cr>` `o` `d` `p` `j`/`
 
 Empty `setup({})` → all defaults [8](#19-7) .
 
-### gitsigns.nvim (`plugins.lua`)
+### gitsigns.nvim (`plugins/gitsigns.lua`)
 
 Signs, staging, and the former vim-gitgutter map family (`signcolumn` on).
 `ic`/`ac` both select the hunk interior: gitsigns has no context-including text object.
 
-<!-- keymaps:gitsigns.nvim:begin -->
+<!-- keymaps:gitsigns:begin -->
 | Key | Mode | Action |
 |---|---|---|
 | `<leader>hp` | n | Preview hunk |
+| `<leader>hr` | n | Reset hunk |
 | `<leader>hs` | n | Stage hunk |
-| `<leader>hu` | n | Reset hunk |
+| `<leader>hu` | n | Unstage hunk |
 | `[c` | n | Previous hunk |
 | `]c` | n | Next hunk |
 | `<leader>hl` | x | Stage selected lines |
+| `<leader>hr` | x | Reset selected lines |
+| `<leader>hu` | x | Unstage selected lines |
 | `ac` | x | A hunk |
 | `ic` | x | Inner hunk |
-<!-- keymaps:gitsigns.nvim:end -->
+<!-- keymaps:gitsigns:end -->
 
 ### vim-vinegar (`plugins.lua`)
 

@@ -201,6 +201,6 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
 ## 2026-12-20: nvim: vim-gitgutter -> gitsigns
 
 - `GitGutterPreviewHunk` crashed intermittently on `invalid window id` (stale cached `s:winid` reused without a validity check; two more `winbufnr` sites with the same bug). airblade/vim-gitgutter is dormant; migrated instead of patching upstream.
-- gitsigns spec now owns the signcolumn plus gitgutter's map family: `<leader>hp` preview, `hs` stage, `hu` reset, `]c`/`[c` nav, `ic`/`ac` text objects (ac = inner only, gitsigns has no context-including object). `<leader>hl` visual stage unchanged. fugitive and the Snacks `<leader>gp` gh_pr map untouched.
+- gitsigns spec now owns the signcolumn plus gitgutter's map family: `<leader>hp` preview, `hs` stage, `hu` unstage, `hr` revert (`reset_hunk`), `]c`/`[c` nav, `ic`/`ac` text objects (ac = inner only, gitsigns has no context-including object). Visual `hs`/`hu`/`hr` act on selected lines. `hs`/`hu` are directional via a `get_hunks()` guard, since `stage_hunk()` itself toggles. All stage/unstage/reset maps run inside `refresh()`: gitsigns' hunk caches only update on attach/save and its own stage calls, so changes (un)staged outside the session need a manual pull of index state. `<leader>hl` visual stage unchanged. fugitive and the Snacks `<leader>gp` gh_pr map untouched.
 - The 3-line stale-winid patch in the lazy checkout is moot; the plugin dir disappears on next `:Lazy clean`.
 ## 2026-12-19: bump scripts da1c405e...b2db0a55 (1 commit)

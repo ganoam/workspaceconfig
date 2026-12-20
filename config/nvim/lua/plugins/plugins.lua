@@ -22,29 +22,6 @@ return {
     end,
   },
 
-  -- git hunk engine: signs, staging, hunk maps (replaces vim-gitgutter)
-  {
-    'lewis6991/gitsigns.nvim',
-    event = 'BufReadPre',
-    opts = { signcolumn = true },
-    keys = {
-      { '<leader>hl',
-        function()
-          local l1, l2 = vim.fn.line('.'), vim.fn.line('v')
-          require('gitsigns').stage_hunk({ math.min(l1, l2), math.max(l1, l2) })
-        end,
-        mode = 'x',
-        desc = "Stage selected lines" },
-      { '<leader>hp', function() require('gitsigns').preview_hunk() end, desc = "Preview hunk" },
-      { '<leader>hs', function() require('gitsigns').stage_hunk() end, desc = "Stage hunk" },
-      { '<leader>hu', function() require('gitsigns').reset_hunk() end, desc = "Reset hunk" },
-      { ']c', function() require('gitsigns').nav_hunk('next') end, desc = "Next hunk" },
-      { '[c', function() require('gitsigns').nav_hunk('prev') end, desc = "Previous hunk" },
-      { 'ic', function() require('gitsigns').select_hunk() end, mode = { 'o', 'x' }, desc = "Inner hunk" },
-      { 'ac', function() require('gitsigns').select_hunk() end, mode = { 'o', 'x' }, desc = "A hunk" },
-    },
-  },
-
   -- quick grep to quicklist
   {"jremmen/vim-ripgrep"},
 
