@@ -220,6 +220,12 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
 - `deps/dwl` `a365926f`: `config.h`/`config.def.h` were only valid mid-`dwl.c` (they bind types + `static` handlers defined there), so clangd's standalone parse flooded with fake errors and `gd` dead-ended; the fix that keeps diagnostics real is making the file self-contained. New `dwl.h` holds the config-facing interface: `Arg`/`Button`/`Key`/`Layout`/`MonitorRule`/`Rule` typedefs, `Monitor` forward decl, the cursor enum, and extern decls for every handler reachable from `keys[]`/`buttons[]`/`layouts[]` (~25); `static` dropped from those defs so the header's references and `dwl.c`'s definitions merge into one index symbol (`gd` on `tile` inside `config.h` lands `dwl.c`). `config.def.h` and the `cp` rule are gone: `config.h` is now the tracked canonical file (un-gitignored), `dwl.o` dep line + `dist` list updated.
 - Verified headless: `clangd --check=config.h` 0 diagnostics standalone, `dwl.c` unchanged clean, LSP `textDocument/definition` resolves into `dwl.c`. Behavior of the binary is identical; the only codegen delta is ~25 exported symbols.
 
+## 2026-12-20: waybar: working bar toggle + pinned temperature sensor
+
+- `MOD+b` was dead: dwl `togglebar` broadcasts `toggle_visibility` over dwl-ipc-v2, but waybar's dwl module stubs that handler out (`src/modules/dwl/{tags,window}.cpp`, intentionally empty). Rebound in `deps/dwl/config.h` to `spawn SHCMD("killall -SIGUSR1 waybar")`, waybar's own visibility toggle (`Bar::toggle()`, `on-sigusr1` default mode `toggle`; confirmed in vendored `src/main.cpp`). Tagged `WORKAROUND: waybar-togglebar-sigusr1`, entry in WORKAROUNDS.md; revert if the bar ever implements the event.
+- `temperature` module showed a frozen 20C: auto-detection latched onto `thermal_zone0` ("INT3400 Thermal", a dummy zone stuck at 20000mC). Pinned `hwmon-name: "coretemp"` + `input-filename: "temp1_input"` in `config/waybar/config.jsonc`: name-based lookup, stable across hwmon/thermal-zone index shifts (real sensor currently `x86_pkg_temp` ~42C).
+- Pick up live: re-login for the rebuilt `deps/dwl/dwl`; `killall -SIGUSR2 waybar` reloads the temperature config.
+
 ## 2026-12-19: bump scripts da1c405e...b2db0a55 (1 commit)
 ## 2026-12-20: bump dwl 6b43b7db...a365926f (1 commit)
 ## 2026-12-20: bump dwl a365926f...66d704bb (1 commit)
