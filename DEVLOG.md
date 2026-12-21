@@ -230,3 +230,9 @@ Entries before 2026-11-18 were seeded retrospectively from `git log` (era-level 
 ## 2026-12-20: bump dwl 6b43b7db...a365926f (1 commit)
 ## 2026-12-20: bump dwl a365926f...66d704bb (1 commit)
 ## 2026-12-20: bump scripts b2db0a55...75a6819a (1 commit)
+
+## 2026-12-21: sioyek: paper download backend repointed to OpenAlex
+
+- `download_paper_under_cursor`/`download_overview_paper`/`download_paper_with_name` hung on "searching" then showed an empty pick menu: the default `paper_search_url` (`search.fatcat.wiki`, an ES `_search` endpoint) times out at connection level while `scholar.archive.org`, its successor, exposes no raw ES API. Not a permissions issue: `ensure_internet_permission` is Android-only.
+- `config/sioyek/prefs_user.config`: repointed at `api.openalex.org/works?search=` with `paper_download_{url,title,contrib}_path` = `results[].best_oa_location.pdf_url` / `results[].title` / `results[].doi`. The contrib path must stay 1:1 with works (results are zipped positionally), so DOI, not `authorships[]`. Tagged `WORKAROUND: sioyek-paper-search-openalex`, entry added.
+- WORKAROUNDS.md `sioyek-visual-mark-snap` entry corrected: it still claimed the local `smooth_visual_mark_scroll` patch existed; superseded by upstream `ruler_stick_to_bottom`.
