@@ -356,6 +356,7 @@ Preferences live in `prefs_user.config` in the same directory.
 | `,fr` | `open_prev_doc` |
 | `o` | `[t]toggle_text_mark;[T]_find_md` |
 | `O` | `_find_files` |
+| `<C-=>` | `fit_epub_to_window` |
 | `rp` | `_reverse_portal_dst` |
 | `<C-v>` | `keyboard_select` |
 | `a` | `add_freetext_bookmark` |
