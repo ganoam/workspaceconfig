@@ -342,7 +342,7 @@ Preferences live in `prefs_user.config` in the same directory.
 | `<C-d>` | `screen_down` |
 | `<C-u>` | `screen_up` |
 | `q` | `close_overview` |
-| `<C-w>` / `o` / `O` | `noop` |
+| `<C-w>` | `noop` |
 | `<C-o>` | `prev_state` |
 | `<C-i>` | `next_state` |
 | `L` | `overview_link` |
@@ -352,12 +352,15 @@ Preferences live in `prefs_user.config` in the same directory.
 | `gP` | `portal_to_overview` |
 | `<C-+>` | `zoom_in_overview` |
 | `<C-->` | `zoom_out_overview` |
+| `,fp` | `open_document_embedded` |
+| `,fr` | `open_prev_doc` |
+| `o` | `[t]toggle_text_mark;[T]_find_md` |
+| `O` | `_find_files` |
 | `rp` | `_reverse_portal_dst` |
 | `<C-v>` | `keyboard_select` |
 | `a` | `add_freetext_bookmark` |
 | `M` | `enter_visual_mark_mode` |
 | `V` | `select_ruler_text` |
-| `o` | `toggle_text_mark` |
 | `<C-n>` | `[m]control_menu(down);[M]move_text_mark_down` |
 | `<C-p>` | `[m]control_menu(up);[M]move_text_mark_up` |
 | `W` | `move_text_mark_backward_word` |

@@ -15,3 +15,8 @@
 - libglu1-mesa-dev
 - libxrandr-dev
 - libxi-dev
+# runtime deps of config/sioyek/fuzzy_find.sh (the ,ff find-files picker);
+# rg and foot are vendored deps with their own bootstrap entries, not apt
+- fzf
+- git
+- libnotify-bin
